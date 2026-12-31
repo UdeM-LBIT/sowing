@@ -64,7 +64,7 @@ def write_node(
             else:
                 colon_props.append("")
 
-        while colon_props[-1] == "":
+        while colon_props and colon_props[-1] == "":
             colon_props.pop()
 
         other_props = write_props(branch)

@@ -186,6 +186,13 @@ def test_props_branch():
     )
 
 
+def test_branch_with_only_custom_props():
+    data = "(left:[&color=red],right)root;"
+    tree = newick.parse(data)
+    assert newick.write(tree) == data
+    assert newick.parse(newick.write(tree, pretty=True)) == tree
+
+
 def test_phylip():
     # Newick example trees, taken from Phylip
     # <https://evolution.genetics.washington.edu/phylip/newicktree.html>
